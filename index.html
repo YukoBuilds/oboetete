@@ -5,27 +5,55 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>おぼえててくん</title>
 <style>
-  body{font-family:-apple-system,sans-serif;text-align:center;padding:48px 24px;color:#222}
-  a.btn{display:inline-block;margin-top:24px;padding:16px 28px;border-radius:14px;background:#0a84ff;color:#fff;font-size:18px;text-decoration:none}
-  p{color:#666;line-height:1.6}
+body{font-family:-apple-system,sans-serif;text-align:center;padding:48px 24px;color:#222}
+.icon{width:96px;height:96px;border-radius:22px;display:block;margin:0 auto 16px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+a.btn{display:inline-block;margin-top:24px;padding:16px 28px;border-radius:14px;background:#0a84ff;color:#fff;font-size:18px;text-decoration:none}
+p{color:#666;line-height:1.6}
 </style>
 </head>
 <body>
-<h2>おぼえててくん</h2>
+<img class="icon" src="icon.png" alt="">
+<h2 id="title">おぼえててくん</h2>
 <p id="msg">アプリを開いています…開かないときは、下のボタンを押してください</p>
 <a id="open" class="btn" href="#">おぼえててくんで開く</a>
-<p style="font-size:13px;margin-top:40px">アプリが開かないときは、おぼえててくんが入っているか確認してください</p>
+<p id="note" style="font-size:13px;margin-top:40px">アプリが開かないときは、おぼえててくんが入っているか確認してください</p>
 <script>
-  var h = location.hash;
-  if (h.indexOf("#d=") === 0) {
-    var url = "yorimichi://import?d=" + h.slice(3);
-    document.getElementById("open").href = url;
-    // 開いたらすぐアプリを開く（開かない時は下のボタンを押す）
-    setTimeout(function(){ location.href = url; }, 300);
-  } else {
-    document.getElementById("msg").textContent = "リンクが正しくありません。送った人に、もう一度送ってもらってください";
-    document.getElementById("open").style.display = "none";
+var T = {
+  ja: {
+    title: "おぼえててくん",
+    msg: "アプリを開いています…開かないときは、下のボタンを押してください",
+    open: "おぼえててくんで開く",
+    note: "アプリが開かないときは、おぼえててくんが入っているか確認してください",
+    bad: "リンクが正しくありません。送った人に、もう一度送ってもらってください"
+  },
+  en: {
+    title: "Remindy",
+    msg: "Opening the app… If it doesn't open, tap the button below.",
+    open: "Open in Remindy",
+    note: "If the app doesn't open, make sure Remindy is installed.",
+    bad: "This link isn't valid. Please ask the sender to send it again."
   }
+};
+// 端末の言語が日本語なら日本語、それ以外は英語
+var lang = (navigator.language || "").toLowerCase().indexOf("ja") === 0 ? "ja" : "en";
+var t = T[lang];
+document.documentElement.lang = lang;
+document.title = t.title;
+document.getElementById("title").textContent = t.title;
+document.getElementById("msg").textContent = t.msg;
+document.getElementById("open").textContent = t.open;
+document.getElementById("note").textContent = t.note;
+
+var h = location.hash;
+if (h.indexOf("#d=") === 0) {
+  var url = "yorimichi://import?d=" + h.slice(3);
+  document.getElementById("open").href = url;
+  // 開いたらすぐアプリを開く（開かない時は下のボタンを押す）
+  setTimeout(function(){ location.href = url; }, 300);
+} else {
+  document.getElementById("msg").textContent = t.bad;
+  document.getElementById("open").style.display = "none";
+}
 </script>
 </body>
 </html>
